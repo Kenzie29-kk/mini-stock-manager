@@ -1,140 +1,126 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="bg-background">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('page_title', 'Stock Manager') - Mini Stock Manager</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'DM Sans', sans-serif; }
-        /* Smooth transition untuk sidebar mobile */
-        #sidebar { transition: transform 0.3s ease-in-out; }
-    </style>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=figtree:300,400,500,600,700&display=swap" rel="stylesheet" />
+    
+    <!-- Scripts -->
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-slate-100 text-slate-800">
-
-    <div class="flex h-screen overflow-hidden">
-
-        {{-- ===================== SIDEBAR ===================== --}}
-        <aside id="sidebar"
-               class="fixed inset-y-0 left-0 z-50 w-64 bg-slate-900 shadow-2xl transform -translate-x-full 
-                      lg:translate-x-0 lg:static lg:inset-0 flex flex-col transition-transform duration-300 ease-in-out">
-
-            {{-- Logo / Brand --}}
-            <div class="flex items-center gap-3 px-6 py-6 border-b border-slate-800/50">
-                <div class="w-9 h-9 bg-blue-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-blue-500/20">
-                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                        <path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+<body class="font-sans antialiased">
+    <div x-data="{ sidebarOpen: true, mobileMenuOpen: false }" class="min-h-screen bg-background">
+        
+        {{-- Mobile Header --}}
+        <div class="lg:hidden fixed top-0 left-0 right-0 z-50 flex items-center justify-between h-14 px-4 bg-background border-b border-border">
+            <div class="flex items-center gap-3">
+                <div class="w-7 h-7 bg-accent rounded-lg flex items-center justify-center">
+                    <svg class="w-4 h-4 text-accent-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
                     </svg>
                 </div>
-                <div>
-                    <p class="text-sm font-bold text-white tracking-tight">Stock Manager</p>
-                    <p class="text-[10px] text-slate-500 uppercase tracking-[0.2em] font-medium">Internal System</p>
+                <span class="text-sm font-semibold text-foreground tracking-tight">StockManager</span>
+            </div>
+            <button @click="mobileMenuOpen = !mobileMenuOpen" class="p-2 rounded-lg text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors">
+                <svg x-show="!mobileMenuOpen" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+                <svg x-show="mobileMenuOpen" x-cloak class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        {{-- Mobile Menu Overlay --}}
+        <div x-show="mobileMenuOpen" 
+             x-transition:enter="transition ease-out duration-200"
+             x-transition:enter-start="opacity-0"
+             x-transition:enter-end="opacity-100"
+             x-transition:leave="transition ease-in duration-150"
+             x-transition:leave-start="opacity-100"
+             x-transition:leave-end="opacity-0"
+             @click="mobileMenuOpen = false"
+             class="lg:hidden fixed inset-0 z-40 bg-black/60 backdrop-blur-sm"
+             x-cloak>
+        </div>
+
+        {{-- Mobile Sidebar --}}
+        <aside x-show="mobileMenuOpen"
+               x-transition:enter="transition ease-out duration-200"
+               x-transition:enter-start="-translate-x-full"
+               x-transition:enter-end="translate-x-0"
+               x-transition:leave="transition ease-in duration-150"
+               x-transition:leave-start="translate-x-0"
+               x-transition:leave-end="-translate-x-full"
+               class="lg:hidden fixed top-14 left-0 bottom-0 z-50 w-64 bg-background border-r border-border overflow-y-auto"
+               x-cloak>
+            @include('layouts.partials.sidebar-content')
+        </aside>
+        
+        {{-- Desktop Sidebar --}}
+        <aside :class="sidebarOpen ? 'w-64' : 'w-[72px]'"
+               class="hidden lg:flex flex-col fixed left-0 top-0 bottom-0 z-40 bg-background border-r border-border transition-all duration-300 ease-in-out">
+            
+            {{-- Sidebar Header --}}
+            <div class="flex items-center h-14 px-4 border-b border-border">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-8 h-8 bg-accent rounded-lg flex items-center justify-center flex-shrink-0">
+                        <svg class="w-4 h-4 text-accent-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                        </svg>
+                    </div>
+                    <span x-show="sidebarOpen" x-transition class="text-sm font-semibold text-foreground tracking-tight truncate">StockManager</span>
                 </div>
             </div>
 
-            {{-- Navigasi --}}
-            <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto">
-                <p class="text-[10px] font-semibold text-slate-600 uppercase tracking-widest px-3 mb-4">Main Navigation</p>
+            @include('layouts.partials.sidebar-content')
 
-                {{-- Dashboard (Biasanya diarahkan ke home/statistik) --}}
-                <a href="/"
-                   class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all duration-200
-                          {{ request()->is('/') ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/20' : 'text-slate-400 hover:bg-slate-800 hover:text-slate-100' }}">
-                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+            {{-- Collapse Button --}}
+            <div class="mt-auto p-3 border-t border-border">
+                <button @click="sidebarOpen = !sidebarOpen" 
+                        class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors">
+                    <svg :class="sidebarOpen ? '' : 'rotate-180'" class="w-4 h-4 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/>
                     </svg>
-                    Dashboard
-                </a>
-
-                {{-- Data Barang --}}
-                <a href="{{ route('items.index') }}"
-                   class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all duration-200
-                          {{ request()->routeIs('items.index') ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/20' : 'text-slate-400 hover:bg-slate-800 hover:text-slate-100' }}">
-                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
-                    </svg>
-                    Data Barang
-                </a>
-
-                {{-- Tambah Barang --}}
-                <a href="{{ route('items.create') }}"
-                   class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all duration-200
-                          {{ request()->routeIs('items.create') ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/20' : 'text-slate-400 hover:bg-slate-800 hover:text-slate-100' }}">
-                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path d="M12 4v16m8-8H4"/>
-                    </svg>
-                    Tambah Barang
-                </a>
-            </nav>
-
-            {{-- User Account & Logout --}}
-            <div class="px-4 py-4 border-t border-slate-800/50 space-y-2">
-                <div class="flex items-center gap-3 px-3 py-2">
-                    <div class="w-8 h-8 rounded-full bg-slate-700 flex items-center justify-center text-xs font-bold text-white uppercase">
-                        {{ substr(Auth::user()->name ?? 'A', 0, 1) }}
-                    </div>
-                    <div class="flex-1 min-w-0">
-                        <p class="text-xs font-semibold text-white truncate">{{ Auth::user()->name ?? 'Admin' }}</p>
-                        <p class="text-[10px] text-slate-500 truncate">Inventory Officer</p>
-                    </div>
-                </div>
-                
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-                    <button type="submit" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs text-red-400 hover:bg-red-500/10 transition-colors">
-                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-                        </svg>
-                        Sign Out
-                    </button>
-                </form>
+                    <span x-show="sidebarOpen" x-transition class="text-xs">Collapse</span>
+                </button>
             </div>
         </aside>
 
-        {{-- ===================== MAIN AREA ===================== --}}
-        <div class="flex-1 flex flex-col min-w-0">
-
-            {{-- Top Bar --}}
-            <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 shadow-sm z-40">
-                <div class="flex items-center gap-4">
-                    <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg text-slate-500 hover:bg-slate-100 transition-colors">
-                        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-                    </button>
+        {{-- Main Content --}}
+        <main :class="sidebarOpen ? 'lg:pl-64' : 'lg:pl-[72px]'" 
+              class="min-h-screen pt-14 lg:pt-0 transition-all duration-300 ease-in-out">
+            
+            {{-- Page Header --}}
+            <header class="sticky top-0 z-30 bg-background/80 backdrop-blur-md border-b border-border lg:top-0">
+                <div class="flex items-center justify-between h-14 px-6">
                     <div>
-                        <h1 class="text-lg font-bold text-slate-800">@yield('page_title', 'Stock Manager')</h1>
-                        <p class="text-[10px] text-slate-400 hidden sm:block">Manage your inventory with ease</p>
+                        <h1 class="text-lg font-semibold text-foreground">@yield('page_title', 'Stock Manager')</h1>
                     </div>
-                </div>
-
-                <div class="flex items-center gap-4">
-                    <span class="text-[11px] font-medium text-slate-400 bg-slate-100 px-3 py-1 rounded-full uppercase tracking-wider hidden sm:block">
-                        {{ date('d M Y') }}
-                    </span>
+                    <div class="flex items-center gap-3">
+                        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-secondary text-muted-foreground text-sm">
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/>
+                            </svg>
+                            <span>{{ date('d M Y') }}</span>
+                        </div>
+                    </div>
                 </div>
             </header>
 
             {{-- Content Area --}}
-            <main class="flex-1 overflow-y-auto bg-slate-50/50 p-6">
+            <div class="p-6">
                 @yield('content')
-            </main>
-        </div>
-
-        {{-- Overlay Mobile --}}
-        <div id="overlay" onclick="toggleSidebar()" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[45] lg:hidden transition-opacity duration-300"></div>
+            </div>
+        </main>
     </div>
 
-    <script>
-        function toggleSidebar() {
-            const sidebar = document.getElementById('sidebar');
-            const overlay = document.getElementById('overlay');
-            
-            // Menggunakan transform untuk animasi yang lebih smooth
-            sidebar.classList.toggle('-translate-x-full');
-            overlay.classList.toggle('hidden');
-        }
-    </script>
+    <style>
+        [x-cloak] { display: none !important; }
+    </style>
 </body>
 </html>
