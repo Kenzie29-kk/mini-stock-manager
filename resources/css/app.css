@@ -53,3 +53,315 @@
         font-feature-settings: "rlig" 1, "calt" 1;
     }
 }
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+
+@layer utilities {
+    /* Fade In Up Animation */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    /* Fade In Animation */
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+    
+    /* Slide In Left Animation */
+    @keyframes slideInLeft {
+        from {
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+    
+    /* Slide In Right Animation */
+    @keyframes slideInRight {
+        from {
+            opacity: 0;
+            transform: translateX(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+    
+    /* Scale In Animation */
+    @keyframes scaleIn {
+        from {
+            opacity: 0;
+            transform: scale(0.95);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+    
+    /* Pulse Glow Animation */
+    @keyframes pulseGlow {
+        0%, 100% {
+            box-shadow: 0 0 0 0 hsl(var(--accent) / 0.4);
+        }
+        50% {
+            box-shadow: 0 0 20px 5px hsl(var(--accent) / 0.2);
+        }
+    }
+    
+    /* Float Animation */
+    @keyframes float {
+        0%, 100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-5px);
+        }
+    }
+    
+    /* Shimmer Animation for loading */
+    @keyframes shimmer {
+        0% {
+            background-position: -200% 0;
+        }
+        100% {
+            background-position: 200% 0;
+        }
+    }
+    
+    /* Bounce In Animation */
+    @keyframes bounceIn {
+        0% {
+            opacity: 0;
+            transform: scale(0.3);
+        }
+        50% {
+            transform: scale(1.05);
+        }
+        70% {
+            transform: scale(0.9);
+        }
+        100% {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+    
+    /* Counter Animation */
+    @keyframes countUp {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Animation Classes */
+    .animate-fade-in-up {
+        animation: fadeInUp 0.5s ease-out forwards;
+    }
+    
+    .animate-fade-in {
+        animation: fadeIn 0.4s ease-out forwards;
+    }
+    
+    .animate-slide-in-left {
+        animation: slideInLeft 0.5s ease-out forwards;
+    }
+    
+    .animate-slide-in-right {
+        animation: slideInRight 0.5s ease-out forwards;
+    }
+    
+    .animate-scale-in {
+        animation: scaleIn 0.4s ease-out forwards;
+    }
+    
+    .animate-pulse-glow {
+        animation: pulseGlow 2s infinite;
+    }
+    
+    .animate-float {
+        animation: float 3s ease-in-out infinite;
+    }
+    
+    .animate-shimmer {
+        background: linear-gradient(90deg, transparent, hsl(var(--muted-foreground) / 0.1), transparent);
+        background-size: 200% 100%;
+        animation: shimmer 1.5s infinite;
+    }
+    
+    .animate-bounce-in {
+        animation: bounceIn 0.6s ease-out forwards;
+    }
+    
+    .animate-count-up {
+        animation: countUp 0.6s ease-out forwards;
+    }
+
+    /* Staggered Animation Delays */
+    .animate-delay-100 { animation-delay: 100ms; }
+    .animate-delay-200 { animation-delay: 200ms; }
+    .animate-delay-300 { animation-delay: 300ms; }
+    .animate-delay-400 { animation-delay: 400ms; }
+    .animate-delay-500 { animation-delay: 500ms; }
+    .animate-delay-600 { animation-delay: 600ms; }
+    .animate-delay-700 { animation-delay: 700ms; }
+    .animate-delay-800 { animation-delay: 800ms; }
+
+    /* Initially hidden for animations */
+    .animate-initial {
+        opacity: 0;
+    }
+}
+
+/* ========================================
+   HOVER & TRANSITION EFFECTS
+   ======================================== */
+
+@layer components {
+    /* Card Hover Effect */
+    .card-hover {
+        @apply transition-all duration-300 ease-out;
+    }
+    
+    .card-hover:hover {
+        @apply -translate-y-1;
+        box-shadow: 0 10px 40px -10px hsl(var(--accent) / 0.15);
+    }
+    
+    /* Button Hover Effect */
+    .btn-hover {
+        @apply transition-all duration-200 ease-out;
+    }
+    
+    .btn-hover:hover {
+        @apply -translate-y-0.5;
+        box-shadow: 0 4px 12px -2px hsl(var(--accent) / 0.3);
+    }
+    
+    .btn-hover:active {
+        @apply translate-y-0;
+    }
+    
+    /* Table Row Hover */
+    .table-row-hover {
+        @apply transition-colors duration-200;
+    }
+    
+    .table-row-hover:hover {
+        @apply bg-secondary/50;
+    }
+    
+    /* Icon Hover Rotate */
+    .icon-hover-rotate {
+        @apply transition-transform duration-300;
+    }
+    
+    .icon-hover-rotate:hover {
+        @apply rotate-12;
+    }
+    
+    /* Link Underline Animation */
+    .link-underline {
+        @apply relative;
+    }
+    
+    .link-underline::after {
+        content: '';
+        @apply absolute bottom-0 left-0 w-0 h-0.5 bg-accent transition-all duration-300;
+    }
+    
+    .link-underline:hover::after {
+        @apply w-full;
+    }
+    
+    /* Gradient Border Animation */
+    .gradient-border {
+        @apply relative;
+    }
+    
+    .gradient-border::before {
+        content: '';
+        @apply absolute inset-0 rounded-xl p-[1px] -z-10;
+        background: linear-gradient(135deg, hsl(var(--accent)), transparent, hsl(var(--accent)));
+        background-size: 200% 200%;
+        animation: gradientMove 3s ease infinite;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    
+    .gradient-border:hover::before {
+        opacity: 1;
+    }
+    
+    @keyframes gradientMove {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+}
+
+/* ========================================
+   SCROLLBAR STYLING
+   ======================================== */
+
+@layer base {
+    ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+        background: hsl(var(--secondary));
+        border-radius: 4px;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+        background: hsl(var(--muted-foreground) / 0.3);
+        border-radius: 4px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+        background: hsl(var(--muted-foreground) / 0.5);
+    }
+}
+
+/* ========================================
+   LOADING SKELETON
+   ======================================== */
+
+@layer components {
+    .skeleton {
+        @apply bg-secondary rounded;
+        background: linear-gradient(
+            90deg,
+            hsl(var(--secondary)) 0%,
+            hsl(var(--muted)) 50%,
+            hsl(var(--secondary)) 100%
+        );
+        background-size: 200% 100%;
+        animation: shimmer 1.5s infinite;
+    }
+}
